@@ -127,16 +127,32 @@
   @keyframes rippleAnim{to{transform:scale(2.5);opacity:0;}}
   footer{margin-top:32px;font-size:12px;color:var(--muted);}
 
-  /* Desktop / tablet: mobile card was floating tiny in empty space.
-     Give it a grounded panel, a bit more scale, and a readable width. */
+  /* Desktop / tablet: mobile card was floating tiny in a mostly-empty
+     viewport. Fill the space with soft ambient color behind the card,
+     give the card a grounded panel, and scale it up a bit. */
   @media (min-width:680px){
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      background:
+        radial-gradient(38vw circle at 12% 18%, rgba(242,177,52,.16), transparent 62%),
+        radial-gradient(42vw circle at 88% 15%, rgba(255,95,109,.14), transparent 62%),
+        radial-gradient(40vw circle at 15% 90%, rgba(67,97,238,.16), transparent 62%),
+        radial-gradient(44vw circle at 90% 88%, rgba(10,102,194,.14), transparent 62%);
+    }
+    .particles span{width:7px;height:7px;}
     .card{
       max-width:440px;
       padding:44px 40px 36px;
-      background:rgba(255,255,255,.04);
+      background:rgba(255,255,255,.045);
       border:1px solid rgba(255,255,255,.08);
       border-radius:24px;
-      box-shadow:0 30px 60px -20px rgba(0,0,0,.55);
+      box-shadow:
+        0 30px 60px -20px rgba(0,0,0,.55),
+        0 0 140px -30px rgba(242,177,52,.3);
       backdrop-filter:blur(14px);
       -webkit-backdrop-filter:blur(14px);
     }
