@@ -61,19 +61,14 @@
     88%{opacity:.35;}
     100%{transform:translateY(-112vh) scale(.4);opacity:0;}
   }
-  .card{
-    position:relative;
-    z-index:1;
-    width:200%;
-    max-width:360px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-    animation:rise .7s ease both;
-    transition:transform .15s ease;
-    transform-style:preserve-3d;
-  }
+.card{
+  width:420px;
+  max-width:90vw;
+  box-sizing:border-box;
+  margin:0;
+  justify-self:center;
+  align-self:center;
+}
   @keyframes rise{
     from{opacity:0;transform:translateY(16px) scale(.96);}
     to{opacity:1;transform:translateY(0) scale(1);}
